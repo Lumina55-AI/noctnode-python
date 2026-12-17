@@ -1,0 +1,19 @@
+# NoctNode Python
+
+Python 3.12, pip, venv and sudo on Ubuntu 24.04. Use a virtual environment for project dependencies. The published image targets Linux on x86-64.
+
+## Run
+
+```sh
+docker run --rm ghcr.io/lumina55-ai/noctnode-python:3.12-ubuntu24.04-r2 python --version
+```
+
+## Build locally
+
+```sh
+docker build --platform linux/amd64 -t noctnode-python:local .
+```
+
+## Publish
+
+Set a new version in [tag](tag), update the example above and run **Publish image** from the Actions tab on `main`. The workflow checks the version before publishing. Existing versions are kept for reproducible deployments.
