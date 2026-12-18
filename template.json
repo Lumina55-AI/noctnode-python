@@ -3,7 +3,6 @@
   "description": "Run Python scripts and CPU workloads on Ubuntu.",
   "icon": "python",
   "kind": "cpu",
-  "check": "python",
   "versions": [
     {
       "tag": "3.12-ubuntu24.04-r2"
