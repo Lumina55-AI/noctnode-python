@@ -1,9 +1,18 @@
 {
   "name": "Python",
-  "description": "Run Python scripts and CPU workloads on Ubuntu.",
+  "description": "Run Python 3.11, 3.12, or 3.13 scripts in isolated virtual environments on Linux.",
   "icon": "python",
   "kind": "cpu",
   "versions": [
+    {
+      "tag": "3.12-ubuntu24.04-r3"
+    },
+    {
+      "tag": "3.13-debian12-r1"
+    },
+    {
+      "tag": "3.11-debian12-r1"
+    },
     {
       "tag": "3.12-ubuntu24.04-r2"
     }

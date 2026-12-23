@@ -4,20 +4,21 @@
 
 <h1 align="center">NoctNode Python</h1>
 
-<p align="center">Clean datasets, automate tasks, and run batch jobs with Python 3.12 on a CPU instance.</p>
+<p align="center">Clean datasets, automate tasks, and run batch jobs with Python 3.11, 3.12, or 3.13 on a CPU instance.</p>
 
-| Environment | Details |
-| --- | --- |
-| Version | `3.12-ubuntu24.04-r2` |
-| Platform | Ubuntu 24.04 · x86-64 · CPU |
-| Interpreter | Python 3.12 · `python` and `python3` |
-| Included | pip, venv, sudo, and CA certificates |
+| Version | Python | Base OS | Notes |
+| --- | --- | --- | --- |
+| `3.12-ubuntu24.04-r3` | Python 3.12 | Ubuntu 24.04 · x86-64 · CPU | Recommended default |
+| `3.13-debian12-r1` | Python 3.13 | Debian 12 · x86-64 · CPU | Newer language features |
+| `3.11-debian12-r1` | Python 3.11 | Debian 12 · x86-64 · CPU | Legacy package compatibility |
 
-Choose a **CPU** plan. Under **Preinstalled environment**, select **Python** and check the version shown above. Once the instance is running, open the web terminal or connect over SSH.
+All versions provide `python`, `python3`, `pip`, `venv`, `sudo`, Git, `curl`, `wget`, SSH client, Vim, nano, `tmux`, `less`, `jq`, `htop`, `file`, `unzip`, `procps`, `iproute2`, and DNS utilities (`dig`). No C/C++ compiler or GPU toolkit is preinstalled. Bring your own datasets and project dependencies.
 
-## Create an environment and process a batch
+Choose a **CPU** plan. Under **Preinstalled environment**, select **Python** and pick the version you need from the table above. Once the instance is running, open the web terminal or connect over SSH.
 
-This example creates a fresh directory on the data disk and computes the mean of three request times with the standard library. It runs without downloading packages.
+## Create a virtual environment and process a batch
+
+The system Python keeps its `externally-managed-environment` protection so project dependencies stay isolated on the data disk. This example runs offline using the standard library.
 
 ```bash
 work=$(mktemp -d /home/work/python-demo.XXXXXX)
@@ -37,16 +38,16 @@ print(Path("summary.txt").resolve())
 PY
 ```
 
-Expect `Python 3.12.x`, followed by `mean_latency_ms=21` and the full path to `summary.txt`. To work on your own project, create the environment in its directory and run `python -m pip install -r requirements.txt` if the project supplies that file.
+Expect your selected `Python 3.x.y`, followed by `mean_latency_ms=21` and the full path to `summary.txt`. For your own project, create `.venv` inside the project directory under `/home/work` and install dependencies with `python -m pip install -r requirements.txt`.
 
 ## Troubleshooting
 
 **`pip` reports `externally-managed-environment`**
 
-Activate `.venv` and use `python -m pip`. Check that `python -c 'import sys; print(sys.executable)'` points inside the environment.
+Activate `.venv` first, then run `python -m pip`. Verify with `python -c 'import sys; print(sys.executable)'` that the active interpreter is inside `.venv`.
 
 **Imports fail after reconnecting**
 
-Return to your project directory and run `source .venv/bin/activate` in the new shell. The environment stays on disk while the instance exists.
+Return to your project directory and run `source .venv/bin/activate` in the new terminal. Virtual environments and pip caches under `/home/work` stay on the data disk while the instance exists.
 
 > Save your work in `/home/work` and back it up outside the instance before destroying it. Closing the terminal leaves the instance running and billable.

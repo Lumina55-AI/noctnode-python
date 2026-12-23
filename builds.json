@@ -1,0 +1,17 @@
+[
+  {
+    "tag": "3.12-ubuntu24.04-r3",
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  {
+    "tag": "3.13-debian12-r1",
+    "dockerfile": "variants/3.13/Dockerfile",
+    "context": "."
+  },
+  {
+    "tag": "3.11-debian12-r1",
+    "dockerfile": "variants/3.11/Dockerfile",
+    "context": "."
+  }
+]
