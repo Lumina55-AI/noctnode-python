@@ -8,9 +8,9 @@
 
 | Version | Python | Base OS | Notes |
 | --- | --- | --- | --- |
-| `3.12-ubuntu24.04-r3` | Python 3.12 | Ubuntu 24.04 · x86-64 · CPU | Recommended default |
-| `3.13-debian12-r1` | Python 3.13 | Debian 12 · x86-64 · CPU | Newer language features |
-| `3.11-debian12-r1` | Python 3.11 | Debian 12 · x86-64 · CPU | Legacy package compatibility |
+| `3.12-ubuntu24.04-r4` | Python 3.12 | Ubuntu 24.04 · x86-64 · CPU | Recommended default |
+| `3.13-debian12-r2` | Python 3.13 | Debian 12 · x86-64 · CPU | Newer language features |
+| `3.11-debian12-r2` | Python 3.11 | Debian 12 · x86-64 · CPU | Legacy package compatibility |
 
 All versions provide `python`, `python3`, `pip`, `venv`, `sudo`, Git, `curl`, `wget`, SSH client, Vim, nano, `tmux`, `less`, `jq`, `htop`, `file`, `unzip`, `procps`, `iproute2`, and DNS utilities (`dig`). No C/C++ compiler or GPU toolkit is preinstalled. Bring your own datasets and project dependencies.
 

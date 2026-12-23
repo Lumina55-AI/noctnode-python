@@ -8,9 +8,9 @@
 
 | 镜像版本 | Python | 基础系统 | 说明 |
 | --- | --- | --- | --- |
-| `3.12-ubuntu24.04-r3` | Python 3.12 | Ubuntu 24.04 · x86-64 · CPU | 推荐默认版本 |
-| `3.13-debian12-r1` | Python 3.13 | Debian 12 · x86-64 · CPU | 新版本特性 |
-| `3.11-debian12-r1` | Python 3.11 | Debian 12 · x86-64 · CPU | 兼容旧版依赖生态 |
+| `3.12-ubuntu24.04-r4` | Python 3.12 | Ubuntu 24.04 · x86-64 · CPU | 推荐默认版本 |
+| `3.13-debian12-r2` | Python 3.13 | Debian 12 · x86-64 · CPU | 新版本特性 |
+| `3.11-debian12-r2` | Python 3.11 | Debian 12 · x86-64 · CPU | 兼容旧版依赖生态 |
 
 全部版本均内置 `python`、`python3`、`pip`、`venv`、`sudo`，以及 Git、`curl`、`wget`、SSH 客户端、Vim、nano、`tmux`、`less`、`jq`、`htop`、`file`、`unzip`、`procps`、`iproute2` 和 DNS 工具（`dig`）。不含 C/C++ 编译器或 GPU 工具链，数据集与项目依赖需自行准备。
 

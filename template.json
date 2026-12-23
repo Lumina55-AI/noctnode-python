@@ -5,6 +5,15 @@
   "kind": "cpu",
   "versions": [
     {
+      "tag": "3.12-ubuntu24.04-r4"
+    },
+    {
+      "tag": "3.13-debian12-r2"
+    },
+    {
+      "tag": "3.11-debian12-r2"
+    },
+    {
       "tag": "3.12-ubuntu24.04-r3"
     },
     {
